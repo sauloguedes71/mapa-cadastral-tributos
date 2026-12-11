@@ -1,1 +1,15 @@
 /* qgis2web custom CSS. Loaded after the generated map styles. */
+#popup-content { font-size: 14px; max-width: 80vw; }
+#popup-content>ul>li>a { font-size: 15px; padding: 6px 2px; }
+.ol-popup-closer { font-size: 18px; width: 28px; height: 28px; }
+#busca-setor { width: 56px; }
+#busca-quadra { width: 80px; }
+
+@media (max-width: 768px) {
+    .topbar-gis { height: auto; min-height: 54px; flex-wrap: wrap; padding: 6px 10px; gap: 6px; }
+    #top-left-container, #top-right-container { top: 100px !important; }
+    .topbar-busca { width: 100%; }
+   #busca-quadra { width: 70px; flex: 1; }
+    #busca-quadra, #btn-busca { min-height: 38px; }
+    #busca-setor { width: 50px; }
+}

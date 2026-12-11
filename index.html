@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="./resources/ol.css">
@@ -182,6 +182,20 @@
                 .topbar-title h1 { font-size: 13px; }
                 .footer-gis { bottom: 26px; font-size: 10px; }
             }
+
+            .topbar-busca { display: flex; gap: 6px; }
+#busca-quadra {
+    width: 120px; padding: 6px 10px; border-radius: 6px;
+    border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 14px;
+}
+#busca-quadra::placeholder { color: #94a3b8; }
+#btn-busca {
+    padding: 6px 12px; border: 0; border-radius: 6px;
+    background: var(--accent); color: #fff; font-weight: 700; cursor: pointer;
+}
+@media (max-width: 768px) {
+    #busca-quadra { width: 90px; }
+}
         </style>
     </head>
     <body>
@@ -190,10 +204,11 @@
                 <h1>PREFEITURA DE RIACHO DE SANTANA • SETOR DE TRIBUTOS</h1>
                 <span>Sistema de Consulta Cartográfica • Setores Fiscais e Quadras</span>
             </div>
-            <div class="topbar-badges">
-                <div class="badge-stat">Setores: <strong>11</strong></div>
-                <div class="badge-stat">Quadras Mapeadas: <strong>382</strong></div>
-            </div>
+            <div class="topbar-busca">
+    <input id="busca-setor" type="text" inputmode="numeric" placeholder="Setor" maxlength="2" autocomplete="off">
+    <input id="busca-quadra" type="text" inputmode="numeric" placeholder="Quadra" maxlength="5" autocomplete="off">
+    <button id="btn-busca" type="button">Ir</button>
+</div>
         </header>
 
         <div id="map">
