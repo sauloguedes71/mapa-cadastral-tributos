@@ -13,48 +13,200 @@
         <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
         <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
         <link rel="stylesheet" href="./resources/qgis2web.css">
-        <style>
-        html, body {
-            background-color: #ffffff;
-        }
-        .ol-control > * {
-            background-color: #f8f8f8!important;
-            color: #444444!important;
-            border-radius: 0px;
-        }
-        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
-            color: #444444!important;
-        }
-        .search-layer-input-search {
-            background-color: #f8f8f8!important;
-        }
-        .ol-control > *:focus, .ol-control >*:hover {
-            background-color: rgba(248, 248, 248, 0.7)!important;
-        } 
-        .ol-control {
-            background-color: rgba(255,255,255,.4) !important;
-            padding: 2px !important;
-        } 
-        </style>
-
         <link rel="stylesheet" href="./custom_code/custom.css">
+        <title>Mapa Cadastral - Setor de Tributos | Riacho de Santana - BA</title>
         <style>
-        html, body, #map {
-            width: 100%;
-            height: 100%;
-            padding: 0;
-            margin: 0;
-        }
+            :root {
+                --primary: #0f172a;
+                --accent: #0284c7;
+                --surface: rgba(255, 255, 255, 0.96);
+                --text: #1e293b;
+            }
+
+            html, body, #map {
+                width: 100%;
+                height: 100%;
+                padding: 0;
+                margin: 0;
+                background-color: #ffffff;
+                overflow: hidden;
+                font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            }
+
+            /* Barra Superior Institucional */
+            .topbar-gis {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 54px;
+                background: var(--primary);
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 20px;
+                z-index: 1200;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+                border-bottom: 3px solid var(--accent);
+            }
+
+            .topbar-title h1 {
+                margin: 0;
+                font-size: 15px;
+                font-weight: 700;
+                letter-spacing: 0.4px;
+            }
+
+            .topbar-title span {
+                font-size: 11px;
+                color: #94a3b8;
+                display: block;
+            }
+
+            .topbar-badges {
+                display: flex;
+                gap: 10px;
+            }
+
+            .badge-stat {
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-size: 11px;
+                color: #e2e8f0;
+            }
+
+            .badge-stat strong {
+                color: #38bdf8;
+            }
+
+            /* Estilo Padrão dos Botões do Mapa */
+            .ol-control {
+                background-color: rgba(255, 255, 255, 0.55) !important;
+                padding: 2px !important;
+                border-radius: 6px !important;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) !important;
+            }
+
+            .ol-control > * {
+                background-color: #ffffff !important;
+                color: #1e293b !important;
+                border-radius: 4px !important;
+            }
+
+            .ol-control > *:focus, .ol-control > *:hover {
+                background-color: #f1f5f9 !important;
+                color: var(--accent) !important;
+            }
+
+            .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+                color: #444444 !important;
+            }
+
+            .search-layer-input-search {
+                background-color: #ffffff !important;
+            }
+
+            /* Empurra os contêineres inteiros para baixo da barra superior (54px) */
+            #top-left-container {
+                top: 62px !important;
+                left: 6px !important;
+            }
+
+            #top-right-container {
+                position: absolute !important;
+                top: 62px !important;
+                right: 6px !important;
+                display: block !important;
+            }
+
+            /* Garante que os botões dentro do contêiner sigam o fluxo vertical sem sobrepor */
+            .ol-zoom,
+            .ol-control.geolocate,
+            .ol-control.search-layer,
+            .ol-control.gcd-gl-container,
+            .ol-control.measure-control {
+                position: relative !important;
+                top: unset !important;
+                left: unset !important;
+                float: left !important;
+                clear: both !important;
+                margin-top: 8px !important;
+                margin-left: 8px !important;
+            }
+
+            .layer-switcher {
+                position: relative !important;
+                top: unset !important;
+                right: unset !important;
+                margin-top: 8px !important;
+                margin-right: 8px !important;
+            }
+
+            /* Balão de Clique (Popup) Modernizado */
+            .ol-popup {
+                border-radius: 8px !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25) !important;
+                padding: 12px 16px !important;
+                font-size: 13px !important;
+                color: var(--text) !important;
+            }
+
+            .ol-popup-closer {
+                top: 6px !important;
+                right: 8px !important;
+                color: #64748b !important;
+                text-decoration: none !important;
+            }
+
+            /* Rodapé Técnico Discreto */
+            .footer-gis {
+                position: fixed;
+                bottom: 10px;
+                left: 12px;
+                z-index: 1000;
+                background: var(--surface);
+                color: var(--text);
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-size: 11px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+                border-left: 4px solid var(--accent);
+            }
+
+            @media (max-width: 768px) {
+                .topbar-badges { display: none; }
+                .topbar-title h1 { font-size: 13px; }
+                .footer-gis { bottom: 26px; font-size: 10px; }
+            }
         </style>
-       <title>Mapa Cadastral - Setor de Tributos | Riacho de Santana - BA</title>
     </head>
     <body>
+        <header class="topbar-gis">
+            <div class="topbar-title">
+                <h1>PREFEITURA DE RIACHO DE SANTANA • SETOR DE TRIBUTOS</h1>
+                <span>Sistema de Consulta Cartográfica • Setores Fiscais e Quadras</span>
+            </div>
+            <div class="topbar-badges">
+                <div class="badge-stat">Setores: <strong>11</strong></div>
+                <div class="badge-stat">Quadras Mapeadas: <strong>382</strong></div>
+            </div>
+        </header>
+
         <div id="map">
             <div id="popup" class="ol-popup">
                 <a href="#" id="popup-closer" class="ol-popup-closer"></a>
                 <div id="popup-content"></div>
             </div>
         </div>
+
+        <div class="footer-gis">
+            <strong>Base Cartográfica Unificada</strong> • Estruturação Técnica: <strong>Saulo Guedes</strong>
+        </div>
+
         <script src="resources/qgis2web_expressions.js"></script>
         <script src="./resources/functions.js"></script>
         <script src="./resources/ol.js"></script>
@@ -69,67 +221,5 @@
         <script src="./resources/Autolinker.min.js"></script>
         <script src="./resources/qgis2web.js"></script>        
         <script src="./custom_code/custom.js"></script>
-        <!-- Cabeçalho e Assinatura Técnica Personalizada -->
-<style>
-  .header-tributos {
-    position: fixed;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1000;
-    background: rgba(15, 23, 42, 0.90);
-    color: #ffffff;
-    padding: 8px 18px;
-    border-radius: 8px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    border-bottom: 3px solid #38bdf8;
-    pointer-events: none;
-  }
-  .header-tributos h1 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-  .header-tributos p {
-    margin: 2px 0 0;
-    font-size: 11px;
-    color: #cbd5e1;
-  }
-  .assinatura-tecnica {
-    position: fixed;
-    bottom: 10px;
-    left: 10px;
-    z-index: 1000;
-    background: rgba(255, 255, 255, 0.92);
-    color: #1e293b;
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-family: 'Segoe UI', Arial, sans-serif;
-    font-size: 11px;
-    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
-    border-left: 3px solid #0284c7;
-  }
-  @media (max-width: 600px) {
-    .header-tributos {
-      width: 72%;
-      padding: 6px 10px;
-    }
-    .header-tributos h1 { font-size: 12px; }
-    .header-tributos p { font-size: 10px; }
-    .assinatura-tecnica { font-size: 10px; bottom: 28px; }
-  }
-</style>
-
-<div class="header-tributos">
-  <h1>PREFEITURA MUNICIPAL DE RIACHO DE SANTANA - BA</h1>
-  <p>Setor de Tributos • Mapa Cartográfico de Setores e Quadras</p>
-</div>
-
-<div class="assinatura-tecnica">
-  <strong>Base Cartográfica Unificada</strong> • Elaboração e Organização: <strong>Saulo Guedes</strong>
-</div>
     </body>
 </html>
