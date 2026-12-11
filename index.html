@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link rel="stylesheet" type="text/css" href="resources/horsey.min.css">
+        <link rel="stylesheet" type="text/css" href="resources/ol-search-layer.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
+
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+       <title>Mapa Cadastral - Setor de Tributos | Riacho de Santana - BA</title>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="resources/horsey.min.js"></script>
+        <script src="resources/ol-search-layer.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/TodasasQuadras_1.js"></script>
+        <script src="styles/TodasasQuadras_1_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>        
+        <script src="./custom_code/custom.js"></script>
+        <!-- Cabeçalho e Assinatura Técnica Personalizada -->
+<style>
+  .header-tributos {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.90);
+    color: #ffffff;
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    border-bottom: 3px solid #38bdf8;
+    pointer-events: none;
+  }
+  .header-tributos h1 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .header-tributos p {
+    margin: 2px 0 0;
+    font-size: 11px;
+    color: #cbd5e1;
+  }
+  .assinatura-tecnica {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.92);
+    color: #1e293b;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 11px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+    border-left: 3px solid #0284c7;
+  }
+  @media (max-width: 600px) {
+    .header-tributos {
+      width: 72%;
+      padding: 6px 10px;
+    }
+    .header-tributos h1 { font-size: 12px; }
+    .header-tributos p { font-size: 10px; }
+    .assinatura-tecnica { font-size: 10px; bottom: 28px; }
+  }
+</style>
+
+<div class="header-tributos">
+  <h1>PREFEITURA MUNICIPAL DE RIACHO DE SANTANA - BA</h1>
+  <p>Setor de Tributos • Mapa Cartográfico de Setores e Quadras</p>
+</div>
+
+<div class="assinatura-tecnica">
+  <strong>Base Cartográfica Unificada</strong> • Elaboração e Organização: <strong>Saulo Guedes</strong>
+</div>
+    </body>
+</html>
